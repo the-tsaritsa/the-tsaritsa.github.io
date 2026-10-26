@@ -1100,8 +1100,7 @@ body.past-hero .beta-note {
 
 .rec-grid {
   display: grid;
-  grid-template-columns: repeat(3, 140px);
-  justify-content: center;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
   gap: 12px;
 }
 
@@ -1185,10 +1184,6 @@ body.past-hero .beta-note {
 
   .constellation-grid {
     grid-template-columns: 1fr;
-  }
-
-  .rec-grid {
-    grid-template-columns: repeat(3, 1fr);
   }
 
   .weapon-panel {
