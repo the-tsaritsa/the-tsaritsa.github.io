@@ -102,7 +102,7 @@
   video.addEventListener('canplaythrough', showVideo);
   video.addEventListener('playing', showVideo);
   video.addEventListener('canplay', function () {
-    if (video.paused && !body.classList.contains('video-off')) {
+    if (video.paused && !body.classList.contains('video-off') && !body.classList.contains('past-hero')) {
       video.play().catch(function () {});
     }
   });
@@ -200,6 +200,25 @@
       videoBtn.setAttribute('aria-label', 'Hide video background');
     }
   });
+
+  const heroEl = $('hero');
+
+  function setPastHero(past) {
+    if (body.classList.contains('past-hero') === past) return;
+    body.classList.toggle('past-hero', past);
+    if (videoFailed || body.classList.contains('video-off')) return;
+    if (past) {
+      video.pause();
+    } else {
+      video.play().catch(function () {});
+    }
+  }
+
+  if (heroEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      setPastHero(entries[0].intersectionRatio < 0.25);
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(heroEl);
+  }
 
   const quoteText = $('quote-text');
   const quoteAttr = $('quote-attribution');
@@ -409,8 +428,8 @@
 
   function resizeSnow() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(window.innerWidth * dpr);
-    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.width = Math.floor(canvas.clientWidth * dpr);
+    canvas.height = Math.floor(canvas.clientHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const count = Math.max(40, Math.min(110, Math.round(window.innerWidth / 16)));
@@ -505,4 +524,52 @@
 
   buildTimeline();
   setInterval(refreshTimelineStatus, 60000);
+
+  document.querySelectorAll('.video-card[data-video-id]').forEach(function (card) {
+    card.addEventListener('click', function () {
+      const id = card.getAttribute('data-video-id');
+      const frame = card.querySelector('.video-frame');
+      if (!id || !frame || frame.firstChild) return;
+      frame.innerHTML =
+        '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
+        '?autoplay=1&rel=0" title="' + card.dataset.title +
+        '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      const poster = card.querySelector('.video-poster');
+      if (poster) poster.hidden = true;
+      frame.hidden = false;
+    });
+  });
+
+  const navLinks = Array.prototype.slice.call(document.querySelectorAll('.section-nav a'));
+  const navSections = ['hero', 'kit', 'materials', 'gameplay'];
+
+  function setActiveNav(id) {
+    navLinks.forEach(function (a) {
+      a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
+    });
+  }
+
+  const NAV_LINE = 0.45;
+  let navTicking = false;
+
+  function computeActiveNav() {
+    navTicking = false;
+    const line = window.innerHeight * NAV_LINE;
+    let current = navSections[0];
+    navSections.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= line) current = id;
+    });
+    setActiveNav(current);
+  }
+
+  function queueNavUpdate() {
+    if (navTicking) return;
+    navTicking = true;
+    requestAnimationFrame(computeActiveNav);
+  }
+
+  window.addEventListener('scroll', queueNavUpdate, { passive: true });
+  window.addEventListener('resize', queueNavUpdate);
+  computeActiveNav();
 })();
