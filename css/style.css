@@ -999,11 +999,19 @@ body.past-hero .beta-note {
   color: var(--text-secondary);
 }
 
+#materials {
+  gap: 14px;
+}
+
+#materials .section-eyebrow {
+  font-size: 1.5rem;
+}
+
 .weapon-panel {
   display: grid;
   grid-template-columns: 160px 1fr;
-  gap: 22px;
-  padding: 22px;
+  gap: 16px;
+  padding: 14px;
   border: 1px solid var(--accent-dim);
   border-radius: var(--radius);
   background: var(--bg-surface);
@@ -1013,8 +1021,8 @@ body.past-hero .beta-note {
 
 .weapon-img {
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
+  height: 110px;
+  object-fit: contain;
   border: 1px solid var(--accent-dim);
   border-radius: 10px;
   background: rgba(8, 12, 20, 0.55);
@@ -1023,7 +1031,7 @@ body.past-hero .beta-note {
 .weapon-name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.35rem;
+  font-size: 1.1rem;
   letter-spacing: 0.06em;
   color: var(--text-primary);
 }
@@ -1044,7 +1052,7 @@ body.past-hero .beta-note {
 }
 
 .weapon-passive {
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   line-height: 1.6;
   color: var(--text-secondary);
 }
@@ -1052,14 +1060,15 @@ body.past-hero .beta-note {
 .materials {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 8px;
 }
 
 .materials-group {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.3em;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  line-height: 1.2;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
@@ -1067,24 +1076,24 @@ body.past-hero .beta-note {
 .material-tiles {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 8px;
 }
 
 .material-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 12px 8px;
+  gap: 6px;
+  padding: 8px 6px;
   border: 1px solid rgba(126, 200, 227, 0.14);
   border-radius: 10px;
   background: rgba(8, 12, 20, 0.45);
 }
 
 .tile-icon {
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   object-fit: cover;
   border: 1px solid var(--accent-dim);
   border-radius: 8px;
@@ -1094,30 +1103,31 @@ body.past-hero .beta-note {
 .tile-qty {
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   color: var(--accent);
 }
 
 .rec-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
 }
 
 .rec-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 12px 8px;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px;
   border: 1px solid rgba(126, 200, 227, 0.14);
   border-radius: 10px;
   background: rgba(8, 12, 20, 0.45);
 }
 
 .rec-img {
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   object-fit: cover;
   border: 1px solid var(--accent-dim);
   border-radius: 8px;
@@ -1127,10 +1137,23 @@ body.past-hero .beta-note {
 .rec-name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
   color: var(--text-primary);
   text-align: center;
+}
+
+.rec-card--bis {
+  border-color: var(--gold-dim);
+  background: rgba(242, 207, 107, 0.07);
+}
+
+.rec-card--bis .rec-img {
+  border-color: var(--gold-dim);
+}
+
+.rec-card--bis .rec-name {
+  color: var(--gold);
 }
 
 .section-nav {
